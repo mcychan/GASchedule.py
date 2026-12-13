@@ -1,3 +1,4 @@
+from model.Chromosome import Chromosome
 from model.Schedule import Schedule
 import concurrent.futures
 import numpy as np
@@ -15,14 +16,14 @@ from time import time
 class NsgaIII:
     def initAlgorithm(self, prototype, numberOfChromosomes=100):
         # Prototype of chromosomes in population
-        self._prototype = prototype
+        self._prototype: TChromosome = prototype
 
         # there should be at least 2 chromosomes in population
         if numberOfChromosomes < 2:
             numberOfChromosomes = 2
 
         # Best of chromosomes
-        self._best = None
+        self._best: TChromosome = None
         self._populationSize = numberOfChromosomes
 
     # Initializes genetic algorithm
@@ -356,9 +357,7 @@ class NsgaIII:
     # initialize new population with chromosomes randomly built using prototype
     def initialize(self):
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-            result = [executor.map(self.makeNew, range(self._populationSize))]
-        return result
-
+            return [executor.map(self.makeNew, range(self._populationSize))]
 
     def mutation(self, population):
         def mutate(chromosome):

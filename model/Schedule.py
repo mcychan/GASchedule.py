@@ -1,3 +1,4 @@
+from .Chromosome import Chromosome
 from .Constant import Constant
 from .CourseClass import CourseClass
 from .Reservation import Reservation
@@ -8,12 +9,12 @@ from numpy.random import randint as randrange
 import numpy as np
 
 # Schedule chromosome
-class Schedule:
+class Schedule(Chromosome["Schedule"]):
     # Initializes chromosomes with configuration block (setup of chromosome)
     def __init__(self, configuration):
         self._configuration = configuration
         # Fitness value of chromosome
-        self._fitness = 0
+        self._fitness: float = 0.0
 
         # Time-space slots, one entry represent one hour in one classroom
         slots_length = Constant.DAYS_NUM * Constant.DAY_HOURS * self._configuration.numberOfRooms

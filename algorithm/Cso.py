@@ -1,3 +1,4 @@
+from model.Chromosome import Chromosome
 from .LévyFlights import LévyFlights
 from .NsgaIII import NsgaIII
 import concurrent.futures
@@ -27,11 +28,12 @@ class Cso(NsgaIII):
 
         self._chromlen, self._pa = 0, .25
 
-        self._lf, self._gBest = None, None
+        self._lf: LévyFlights[TChromosome] | None
+        self._gBest = None
         self._current_position = [[]]
 
 
-    def initialize(self, population):
+    def initialize(self, population: list[TChromosome]):
         prototype = self._prototype
 
         populationSize = self._populationSize
@@ -45,7 +47,7 @@ class Cso(NsgaIII):
                 self._lf = LévyFlights(self._chromlen)
 
 
-    def updateVelocities(self, population):
+    def updateVelocities(self, population: list[TChromosome]):
         current_position = np.copy(self._current_position)
         populationSize = self._populationSize
         for i in range(populationSize):
@@ -78,7 +80,7 @@ class Cso(NsgaIII):
         self.updateVelocities(population)
 
         for i in range(populationSize):
-            chromosome = self._prototype.makeEmptyFromPrototype()
+            chromosome: TChromosome = self._prototype.makeEmptyFromPrototype()
             chromosome.updatePositions(self._current_position[i])
             population[i] = chromosome
 
